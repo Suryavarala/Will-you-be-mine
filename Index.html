@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I have a question...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #ff4b72;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            position: absolute;
+            /* Explicit starting position for the JS to override */
+            left: calc(50% + 10px); 
+        }
+        
+        #yesBtn {
+            position: absolute;
+            right: calc(50% + 10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- You can change this GIF link to any cute GIF you like -->
+            <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW90N3I1d3B6b3psNzBmMm85d3RkeWFvYm05M21hcW95am9pYm9pcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPe0/giphy.gif" alt="Cute peach cat">
+        </div>
+        <h1 id="question">Will you go on a date with me?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const gif = document.getElementById('gif');
+
+        // Function to move the "No" button to a random spot
+        function moveButton() {
+            // Get viewport dimensions, keeping a margin so the button doesn't go off-screen
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            // Generate random coordinates
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            // Switch button to absolute positioning relative to the entire screen
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Trigger the runaway on hover (desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // Trigger the runaway on touch (mobile)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents accidental clicking on mobile
+            moveButton();
+        });
+
+        // What happens when they finally click YES
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! Can't wait! ❤️";
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW00MXh6cHZsN3E3Mnd0Z3FqcGZ2ZHBtNHY1ajFlYXV6Ym9icXN6NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4Y8mYYUiArWX/giphy.gif"; // Cute celebration GIF
+            noBtn.style.display = 'none'; // Hide the "No" button entirely
+            yesBtn.style.position = 'relative';
+            yesBtn.style.left = '0';
+            yesBtn.style.right = '0';
+            yesBtn.style.margin = '0 auto';
+        });
+    </script>
+</body>
+</html>
