@@ -91,7 +91,7 @@
             <!-- You can change this GIF link to any cute GIF you like -->
             <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW90N3I1d3B6b3psNzBmMm85d3RkeWFvYm05M21hcW95am9pYm9pcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPe0/giphy.gif" alt="Cute peach cat">
         </div>
-        <h1 id="question"> Hey Alishba, Will you go on a date with me?</h1>
+        <h1 id="question">Hey Alishba, Will you go on a date with me?</h1>
         <div class="buttons">
             <button id="yesBtn">Yes</button>
             <button id="noBtn">No</button>
@@ -132,23 +132,22 @@
 
         // What happens when they finally click YES
         yesBtn.addEventListener('click', () => {
-    question.innerHTML = "Yay! Can't wait! ❤️";
-    gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW00MXh6cHZsN3E3Mnd0Z3FqcGZ2ZHBtNHY1ajFlYXV6Ym9icXN6NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4Y8mYYUiArWX/giphy.gif"; 
-    noBtn.style.display = 'none'; 
+            question.innerHTML = "Yay! Can't wait! ❤️";
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW00MXh6cHZsN3E3Mnd0Z3FqcGZ2ZHBtNHY1ajFlYXV6Ym9icXN6NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4Y8mYYUiArWX/giphy.gif"; 
+            noBtn.style.display = 'none'; 
 
-    // --- ADDED CODE: Redirect to WhatsApp after 2 seconds ---
-    setTimeout(() => {
-        // Replace 1234567890 with your actual phone number (include country code, no + or spaces)
-        // Example: 15551234567 for US, 447123456789 for UK
-        const yourPhoneNumber = "447586239090"; 
-        const message = encodeURIComponent("It's a YES! 🥰 ");
-        window.location.href = `https://wa.me/${yourPhoneNumber}?text=${message}`;
-    }, 2000); // Waits 2 seconds so she can see the success GIF first!
-});
+            // Center the "Yes" button nicely once "No" is gone
             yesBtn.style.position = 'relative';
             yesBtn.style.left = '0';
             yesBtn.style.right = '0';
             yesBtn.style.margin = '0 auto';
+
+            // --- Redirect to WhatsApp after 2 seconds ---
+            setTimeout(() => {
+                const yourPhoneNumber = "447586239090"; 
+                const message = encodeURIComponent("It's a YES! 🥰 ");
+                window.location.href = `https://wa.me/${yourPhoneNumber}?text=${message}`;
+            }, 2000); // Waits 2 seconds so she can see the success GIF first!
         });
     </script>
 </body>
